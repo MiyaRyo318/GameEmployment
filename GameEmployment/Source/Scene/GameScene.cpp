@@ -75,8 +75,8 @@ void GameScene::Init(int difficulty)
 
     m_BulletManager.Init();
 
-    m_Sound.Init();
-    m_SE.Init();
+    //m_Sound.Init();
+    //m_SE.Init();
 
     // BGMはまだ再生しない
     m_BGMStarted = false;
@@ -107,10 +107,10 @@ void GameScene::Init(int difficulty)
     if (m_StageHandle != -1)
     {
         // 位置
-        MV1SetPosition(m_StageHandle, VGet(-150, 50, -150));
+        MV1SetPosition(m_StageHandle, VGet(0.0f, 0.0f, 20.0f));
 
         // 大きさを変更
-        MV1SetScale(m_StageHandle, VGet(1.0f, 3.0f, 1.0f));
+        MV1SetScale(m_StageHandle, VGet(5.0f, 1.0f, 5.0f));
 
         // 回転
         MV1SetRotationXYZ(m_StageHandle, VGet(0, 0, 0));
@@ -447,8 +447,17 @@ void GameScene::Draw()
 
     //m_BulletManager.Draw();
 
-    // レーン
-    DrawBox(0,610,1600,690,GetColor(60, 60, 60),TRUE);
+    // 半透明のレーン
+    SetDrawBlendMode(DX_BLENDMODE_ALPHA, 150);
+
+    DrawBox(
+        0, 610, 1600, 690,
+        GetColor(60, 60, 60),
+        TRUE
+    );
+
+    // 描画モードを元に戻す
+    SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 
     if (m_Input.IsDon())
     {
@@ -583,15 +592,11 @@ void GameScene::Draw()
 
     if (m_StageHandle == -1)
     {
-        DrawString(100, 100,
-            "STAGE LOAD ERROR",
-            GetColor(255, 0, 0));
+        DrawString(100, 100,"STAGE LOAD ERROR",GetColor(255, 0, 0));
     }
     else
     {
-        DrawString(100, 100,
-            "STAGE LOAD SUCCESS",
-            GetColor(0, 255, 0));
+        DrawString(100, 100,"STAGE LOAD SUCCESS",GetColor(0, 255, 0));
     }
 }
 
