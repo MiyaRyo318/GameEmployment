@@ -107,7 +107,7 @@ void GameScene::Init(int difficulty)
     if (m_StageHandle != -1)
     {
         // ˆÊ’u
-        MV1SetPosition(m_StageHandle, VGet(0.0f, 0.0f, 20.0f));
+        MV1SetPosition(m_StageHandle, VGet(0.0f, -2.0f, 20.0f));
 
         // ‘å‚«‚³‚ğ•ÏX
         MV1SetScale(m_StageHandle, VGet(5.0f, 1.0f, 5.0f));

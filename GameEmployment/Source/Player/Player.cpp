@@ -34,7 +34,7 @@ void Player::Init()
     }
 
     // プレイヤーを画面左側に配置
-    m_Position = VGet(-120.0f,60.0f,0.0f);
+    m_Position = VGet(-120.0f,80.0f,0.0f);
 
     m_Rotation = VGet(0.0f,0.0f,0.0f);
 
