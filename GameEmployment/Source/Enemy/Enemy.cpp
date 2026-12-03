@@ -46,6 +46,7 @@ void Enemy::Init()
     m_Scale = VGet(20.0f,20.0f,20.0f);
 
     MV1SetPosition(m_Model, m_Position);
+
     MV1SetRotationXYZ(m_Model, m_Rotation);
     MV1SetScale(m_Model, m_Scale);
 
