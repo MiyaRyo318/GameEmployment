@@ -4,6 +4,7 @@
 #include "../Enemy/Enemy.h"
 #include "../Player/Player.h"
 #include <vector>
+#include "../HitEffect/HitEffect.h"
 
 class BulletManager
 {
@@ -34,4 +35,7 @@ public:
 private:
 
     std::vector<Bullet> m_Bullets;
+
+    // 命中エフェクト
+    std::vector<HitEffect> m_HitEffects;
 };

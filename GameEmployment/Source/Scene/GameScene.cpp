@@ -402,6 +402,27 @@ void GameScene::Update()
     // プレイヤーを自動移動
     m_Player.AutoMove(1.0f / 60.0f);
 
+    // Zキーでプレイヤーの弾を発射
+    if (m_Player.IsShoot())
+    {
+        VECTOR bulletPos = m_Player.GetPosition();
+
+        // プレイヤーの少し前から発射
+        bulletPos.x += 30.0f;
+        bulletPos.y += 10.0f;
+
+        m_BulletManager.ShootPlayerBullet(bulletPos);
+    }
+
+    // 弾の移動
+    m_BulletManager.Update();
+
+    // 敵との当たり判定
+    m_BulletManager.CheckEnemyCollision(m_Enemy);
+
+    // プレイヤーとの当たり判定
+    m_BulletManager.CheckPlayerCollision(m_Player);
+
     // 敵も自動移動させる場合
     m_Enemy.AutoMove(1.0f / 60.0f);
 
@@ -410,11 +431,11 @@ void GameScene::Update()
         //m_BulletManager.ShootEnemyBullet(m_Enemy.GetPosition(),m_Enemy.GetAttackLane());
     }
 
-    //m_BulletManager.Update();
+    m_BulletManager.Update();
 
-    //m_BulletManager.CheckEnemyCollision(m_Enemy);
+    m_BulletManager.CheckEnemyCollision(m_Enemy);
 
-    //m_BulletManager.CheckPlayerCollision(m_Player);
+    m_BulletManager.CheckPlayerCollision(m_Player);
 
     if (m_NoteManager.AutoMiss(m_CurrentTime))
     {
@@ -445,16 +466,12 @@ void GameScene::Draw()
 
     m_Enemy.Draw();
 
-    //m_BulletManager.Draw();
+    m_BulletManager.Draw();
 
     // 半透明のレーン
     SetDrawBlendMode(DX_BLENDMODE_ALPHA, 150);
 
-    DrawBox(
-        0, 610, 1600, 690,
-        GetColor(60, 60, 60),
-        TRUE
-    );
+    DrawBox(0, 610, 1600, 690,GetColor(60, 60, 60),TRUE);
 
     // 描画モードを元に戻す
     SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);

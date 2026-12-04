@@ -11,6 +11,8 @@ BulletManager::BulletManager()
 void BulletManager::Init()
 {
     m_Bullets.clear();
+
+    m_HitEffects.clear();
 }
 
 void BulletManager::Update()
@@ -22,6 +24,25 @@ void BulletManager::Update()
 
     // 死んだ弾を削除
     m_Bullets.erase(std::remove_if(m_Bullets.begin(),m_Bullets.end(),[](const Bullet& bullet){return bullet.IsDead();}),m_Bullets.end());
+
+    // 命中エフェクト更新
+    for (auto& effect : m_HitEffects)
+    {
+        effect.Update();
+    }
+
+    // 終了したエフェクトを削除
+    m_HitEffects.erase(
+        std::remove_if(
+            m_HitEffects.begin(),
+            m_HitEffects.end(),
+            [](const HitEffect& effect)
+            {
+                return effect.IsDead();
+            }
+        ),
+        m_HitEffects.end()
+    );
 }
 
 void BulletManager::Draw()
@@ -29,6 +50,12 @@ void BulletManager::Draw()
     for (auto& bullet : m_Bullets)
     {
         bullet.Draw();
+    }
+
+    // 命中エフェクト描画
+    for (auto& effect : m_HitEffects)
+    {
+        effect.Draw();
     }
 }
 
@@ -41,9 +68,10 @@ void BulletManager::ShootPlayerBullet(VECTOR position)
 {
     Bullet bullet;
 
-    VECTOR velocity = VGet(0.0f,0.0f,5.0f);
+    // 敵のいる右方向へ発射
+    VECTOR velocity = VGet(5.0f, 0.0f, 0.0f);
 
-    bullet.Create(position,velocity,BULLET_PLAYER);
+    bullet.Create(position, velocity, BULLET_PLAYER);
 
     m_Bullets.push_back(bullet);
 }
@@ -85,6 +113,12 @@ void BulletManager::CheckEnemyCollision(Enemy& enemy)
         {
             // 敵に10ダメージ
             enemy.Damage(10);
+
+            // 命中位置にエフェクトを生成
+            HitEffect effect;
+            effect.Create(bulletPos);
+
+            m_HitEffects.push_back(effect);
 
             // 弾を消す
             bullet.Destroy();

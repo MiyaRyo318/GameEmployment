@@ -39,7 +39,8 @@ void Bullet::Update()
     m_Position.z += m_Velocity.z;
 
     // ”ÍˆÍŠO‚Éo‚½‚çíœ
-    if (m_Position.z > 1000.0f ||m_Position.z < -1000.0f)
+    if (m_Position.x > 1000.0f ||
+        m_Position.x < -1000.0f)
     {
         m_Dead = true;
     }

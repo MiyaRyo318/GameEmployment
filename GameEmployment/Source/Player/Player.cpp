@@ -124,3 +124,19 @@ void Player::AutoMove(float deltaTime)
 {
     
 }
+
+bool Player::IsShoot()
+{
+    static bool oldZ = false;
+
+    char key[256];
+    GetHitKeyStateAll(key);
+
+    bool nowZ = (key[KEY_INPUT_Z] != 0);
+
+    bool shoot = nowZ && !oldZ;
+
+    oldZ = nowZ;
+
+    return shoot;
+}

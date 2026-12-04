@@ -46,6 +46,9 @@
     <Filter Include="Source\StageSelect">
       <UniqueIdentifier>{6c3426eb-ea35-40fa-9631-5fd3dc118339}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source\HitEffect">
+      <UniqueIdentifier>{cbc8ed13-bc60-4f82-aa96-5d34712a5e62}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source\Main.cpp">
@@ -114,6 +117,9 @@
     <ClCompile Include="Source\StageSelect\StageSelect.cpp">
       <Filter>Source\StageSelect</Filter>
     </ClCompile>
+    <ClCompile Include="Source\HitEffect\HitEffect.cpp">
+      <Filter>Source\HitEffect</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Scene\SceneManager.h">
@@ -178,6 +184,9 @@
     </ClInclude>
     <ClInclude Include="Source\StageSelect\StageSelect.h">
       <Filter>Source\StageSelect</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\HitEffect\HitEffect.h">
+      <Filter>Source\HitEffect</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
