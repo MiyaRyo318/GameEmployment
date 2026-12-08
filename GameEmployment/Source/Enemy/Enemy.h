@@ -1,3 +1,4 @@
+
 #pragma once
 #include "DxLib.h"
 
@@ -8,30 +9,26 @@ public:
     Enemy();
 
     void Init();
-
     void Update();
-
     void Draw();
-
     void End();
 
     void StartAttack();
-
     int GetAttackLane() const;
 
-    // HP
+    // “G‚Ö‚ÌUŒ‚
     void Damage(int damage);
-
     int GetHP() const;
-
     bool IsDead() const;
+
+    // “G‚ğ•œŠˆ‚³‚¹‚é
+    void Respawn();
 
     // “–‚½‚è”»’è
     VECTOR GetPosition() const;
     float GetCollisionRadius() const;
 
     bool CanShoot();
-
     void AutoMove(float deltaTime);
 
 private:
@@ -42,29 +39,25 @@ private:
     // “G‚ÌˆÊ’u
     VECTOR m_Position;
 
+    // oŒ»‚ÌˆÚ“®
+    bool m_IsEntering;
+    float m_EnterSpeed;
+
     // “G‚Ì‰ñ“]
     VECTOR m_Rotation;
 
     // “G‚Ì‘å‚«‚³
     VECTOR m_Scale;
 
-    // UŒ‚ƒŒ[ƒ“
     int m_AttackLane;
-
-    // UŒ‚ƒ^ƒCƒ}[
     int m_AttackTimer;
 
-    // HP
-    int m_HP;
-    int m_MaxHP;
+    // “G‚ª“|‚³‚ê‚½‚©‚Ç‚¤‚©
+    bool m_IsDead;
 
-    // ˆÚ“®ƒŒ[ƒ“
     int m_MoveLane;
-
-    // ˆÚ“®ƒ^ƒCƒ}[
     int m_MoveTimer;
 
-    // “–‚½‚è”»’è
     float m_CollisionRadius;
 
     int m_ShootTimer;

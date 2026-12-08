@@ -1,3 +1,4 @@
+
 #include "Enemy.h"
 #include "DxLib.h"
 #include <cstdlib>
@@ -6,22 +7,18 @@ Enemy::Enemy()
 {
     m_Model = -1;
 
-    m_Position = VGet(200.0f,80.0f,0.0f);
-
-    m_Rotation = VGet(0.0f,DX_PI_F / 2.0f,0.0f);
-
+    m_Position = VGet(200.0f, 80.0f, 0.0f);
+    m_Rotation = VGet(0.0f, DX_PI_F / 2.0f, 0.0f);
     m_Scale = VGet(30.0f, 30.0f, 30.0f);
 
     m_AttackLane = 0;
     m_AttackTimer = 0;
 
-    m_MaxHP = 100;
-    m_HP = m_MaxHP;
+    m_IsDead = false;
 
     m_MoveLane = 0;
     m_MoveTimer = 180;
 
-    // 当たり判定の大きさ
     m_CollisionRadius = 50.0f;
 
     m_ShootTimer = 120;
@@ -33,26 +30,27 @@ void Enemy::Init()
 
     if (m_Model == -1)
     {
-        MessageBox(nullptr,"Enemy.x の読み込みに失敗しました","Enemy Error",MB_OK);
-
+        MessageBox(nullptr, "Enemy.x の読み込みに失敗しました", "Enemy Error", MB_OK);
         return;
     }
 
-    // 敵を画面右側に配置
-    m_Position = VGet(120.0f,80.0f,0.0f);
+    // 画面右側の外から登場
+    m_Position = VGet(600.0f, 80.0f, 0.0f);
+    m_Rotation = VGet(0.0f, -53.5f, 0.0f);
+    m_Scale = VGet(20.0f, 20.0f, 20.0f);
 
-    m_Rotation = VGet(0.0f,-53.5f,0.0f);
+    // 出現中
+    m_IsEntering = true;
 
-    m_Scale = VGet(20.0f,20.0f,20.0f);
+    // 出現時の移動速度
+    m_EnterSpeed = 250.0f;
 
     MV1SetPosition(m_Model, m_Position);
-
     MV1SetRotationXYZ(m_Model, m_Rotation);
     MV1SetScale(m_Model, m_Scale);
 
     m_AttackTimer = 180;
-    m_MaxHP = 100;
-    m_HP = m_MaxHP;
+    m_IsDead = false;
     m_MoveLane = 0;
     m_MoveTimer = 180;
     m_ShootTimer = 120;
@@ -60,25 +58,20 @@ void Enemy::Init()
 
 void Enemy::Update()
 {
-    
 }
 
 void Enemy::StartAttack()
 {
-    // -1 = 左
-    //  0 = 中央
-    //  1 = 右
     m_AttackLane = rand() % 3 - 1;
 }
 
 void Enemy::Draw()
 {
-    if (m_Model != -1)
+    // 倒された敵は描画しない
+    if (m_Model != -1 && !m_IsDead)
     {
         MV1DrawModel(m_Model);
     }
-
-    //DrawFormatString(20,120,GetColor(255, 255, 255),"ENEMY DRAW OK");
 }
 
 void Enemy::End()
@@ -86,7 +79,6 @@ void Enemy::End()
     if (m_Model != -1)
     {
         MV1DeleteModel(m_Model);
-
         m_Model = -1;
     }
 }
@@ -98,22 +90,22 @@ int Enemy::GetAttackLane() const
 
 void Enemy::Damage(int damage)
 {
-    m_HP -= damage;
-
-    if (m_HP < 0)
+    // ダメージ量に関係なく一撃で倒れる
+    if (!m_IsDead)
     {
-        m_HP = 0;
+        m_IsDead = true;
     }
 }
 
 int Enemy::GetHP() const
 {
-    return m_HP;
+    // 既存のGameSceneとの互換用
+    return m_IsDead ? 0 : 100;
 }
 
 bool Enemy::IsDead() const
 {
-    return m_HP <= 0;
+    return m_IsDead;
 }
 
 VECTOR Enemy::GetPosition() const
@@ -128,16 +120,14 @@ float Enemy::GetCollisionRadius() const
 
 bool Enemy::CanShoot()
 {
+    if (m_IsDead) return false;
+
     m_ShootTimer--;
 
     if (m_ShootTimer <= 0)
     {
-        // ランダムなレーンを決める
         StartAttack();
-
-        // 次の発射まで待つ
         m_ShootTimer = 120;
-
         return true;
     }
 
@@ -146,5 +136,48 @@ bool Enemy::CanShoot()
 
 void Enemy::AutoMove(float deltaTime)
 {
-    
+    if (m_IsDead) return;
+
+    if (m_IsEntering)
+    {
+        // 左方向へ移動
+        m_Position.x -= m_EnterSpeed * deltaTime;
+
+        // 目的地に到着
+        if (m_Position.x <= 120.0f)
+        {
+            m_Position.x = 120.0f;
+            m_IsEntering = false;
+        }
+
+        // モデルの位置を更新
+        if (m_Model != -1)
+        {
+            MV1SetPosition(m_Model, m_Position);
+        }
+    }
+}
+
+void Enemy::Respawn()
+{
+    // 生存状態に戻す
+    m_IsDead = false;
+
+    // 画面右側の外に配置
+    m_Position = VGet(600.0f, 80.0f, 0.0f);
+
+    // 再び登場中にする
+    m_IsEntering = true;
+
+    // 移動速度
+    m_EnterSpeed = 250.0f;
+
+    // モデルの位置を更新
+    if (m_Model != -1)
+    {
+        MV1SetPosition(m_Model, m_Position);
+    }
+
+    // 攻撃タイマーをリセット
+    m_ShootTimer = 120;
 }

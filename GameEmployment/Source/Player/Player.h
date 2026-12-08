@@ -22,8 +22,6 @@ public:
 
     void AutoMove(float deltaTime);
 
-    bool IsShoot();
-
 private:
     int m_Model;
 

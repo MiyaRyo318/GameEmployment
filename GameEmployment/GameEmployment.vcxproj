@@ -151,6 +151,7 @@
     <ClCompile Include="Source\Scene\SceneManager.cpp" />
     <ClCompile Include="Source\Scene\TitleScene.cpp" />
     <ClCompile Include="Source\Skybox\Skybox.cpp" />
+    <ClCompile Include="Source\Sougen\Sougen.cpp" />
     <ClCompile Include="Source\Sound\SE.cpp" />
     <ClCompile Include="Source\Sound\Sound.cpp" />
     <ClCompile Include="Source\StageSelect\StageSelect.cpp" />
@@ -175,6 +176,7 @@
     <ClInclude Include="Source\Scene\SceneManager.h" />
     <ClInclude Include="Source\Scene\TitleScene.h" />
     <ClInclude Include="Source\Skybox\Skybox.h" />
+    <ClInclude Include="Source\Sougen\Sougen.h" />
     <ClInclude Include="Source\Sound\SE.h" />
     <ClInclude Include="Source\Sound\Sound.h" />
     <ClInclude Include="Source\StageSelect\StageSelect.h" />

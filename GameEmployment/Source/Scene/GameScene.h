@@ -9,6 +9,7 @@
 #include "../Enemy/Enemy.h"
 #include "../Bullet/BulletManager.h"
 #include "../Pause/Pause.h"
+#include "../Sougen/Sougen.h"
 
 class GameScene
 {
@@ -53,6 +54,7 @@ private:
 
     BulletManager m_BulletManager;
 
+
     int m_StartTime;
 
     float m_CurrentTime;
@@ -87,6 +89,13 @@ private:
     // 分岐画面に入った時刻
     int m_BranchPauseStart;
 
+    // 敵の再出現管理
+    bool m_IsEnemyRespawning;
+    int m_EnemyRespawnTime;
+
     // ステージ
     int m_StageHandle;
+
+    // 草原ステージを使用しているか
+    bool m_UseGrassland;
 };

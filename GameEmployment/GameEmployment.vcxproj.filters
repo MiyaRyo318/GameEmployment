@@ -49,6 +49,9 @@
     <Filter Include="Source\HitEffect">
       <UniqueIdentifier>{cbc8ed13-bc60-4f82-aa96-5d34712a5e62}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source\Sougen">
+      <UniqueIdentifier>{6aa3df39-7ff4-4670-99cc-8ceafd7f664b}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source\Main.cpp">
@@ -120,6 +123,9 @@
     <ClCompile Include="Source\HitEffect\HitEffect.cpp">
       <Filter>Source\HitEffect</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Sougen\Sougen.cpp">
+      <Filter>Source\Sougen</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Scene\SceneManager.h">
@@ -187,6 +193,9 @@
     </ClInclude>
     <ClInclude Include="Source\HitEffect\HitEffect.h">
       <Filter>Source\HitEffect</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sougen\Sougen.h">
+      <Filter>Source\Sougen</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

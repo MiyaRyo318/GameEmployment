@@ -6,10 +6,13 @@
 #include "../Enemy/Enemy.h"
 #include "../Skybox/Skybox.h"
 #include "../Pause/Pause.h"
+#include "../Sougen/Sougen.h"
 
 SE m_SE;
 
 Skybox m_Skybox;
+
+//Sougen m_Sougen;
 
 GameScene::GameScene()
 {
@@ -29,6 +32,9 @@ GameScene::GameScene()
 
     m_IsBranchSelecting = false;
     m_SelectedBranch = 0;
+
+    m_IsEnemyRespawning = false;
+    m_EnemyRespawnTime = 0;
 }
 
 GameScene::~GameScene()
@@ -51,13 +57,26 @@ void GameScene::Init(int difficulty)
     // カメラ
     m_Camera.Init();
 
-    m_Skybox.Init();
+    // ステージ読み込み
+    if (m_Difficulty == 0)
+    {
+        // 簡単難易度：草原
+        //m_Sougen.Init();
+    }
+    else
+    {
+        // 通常・高難易度：Skybox
+        m_Skybox.Init();
+    }
 
     // プレイヤー
     m_Player.Init();
 
     // 敵
     m_Enemy.Init();
+
+    m_IsEnemyRespawning = false;
+    m_EnemyRespawnTime = 0;
 
     // ノーツ
     const char* scorePath = "Data/Score/test.txt";
@@ -101,20 +120,7 @@ void GameScene::Init(int difficulty)
     m_BranchCountdownStart = 0;
     m_BranchPauseStart = 0;
 
-    // 草原ステージ読み込み
-    m_StageHandle = MV1LoadModel("Data/Skybox/Sougen.x");
-
-    if (m_StageHandle != -1)
-    {
-        // 位置
-        MV1SetPosition(m_StageHandle, VGet(0.0f, -2.0f, 20.0f));
-
-        // 大きさを変更
-        MV1SetScale(m_StageHandle, VGet(5.0f, 1.0f, 5.0f));
-
-        // 回転
-        MV1SetRotationXYZ(m_StageHandle, VGet(0, 0, 0));
-    }
+    
 }
 
 void GameScene::Update()
@@ -329,7 +335,13 @@ void GameScene::Update()
 
                     if (note->GetType() == ORANGE)
                     {
-                        m_Enemy.Damage(30);
+                        // プレイヤーの位置から弾を発射
+                        VECTOR bulletPos = m_Player.GetPosition();
+
+                        bulletPos.x += 30.0f;
+                        bulletPos.y += 10.0f;
+
+                        m_BulletManager.ShootPlayerBullet(bulletPos);
                     }
                     else if (note->GetType() == GREEN)
                     {
@@ -349,7 +361,13 @@ void GameScene::Update()
 
                     if (note->GetType() == ORANGE)
                     {
-                        m_Enemy.Damage(30);
+                        // プレイヤーの位置から弾を発射
+                        VECTOR bulletPos = m_Player.GetPosition();
+
+                        bulletPos.x += 30.0f;
+                        bulletPos.y += 10.0f;
+
+                        m_BulletManager.ShootPlayerBullet(bulletPos);
                     }
                     else if (note->GetType() == GREEN)
                     {
@@ -369,7 +387,13 @@ void GameScene::Update()
 
                     if (note->GetType() == ORANGE)
                     {
-                        m_Enemy.Damage(30);
+                        // プレイヤーの位置から弾を発射
+                        VECTOR bulletPos = m_Player.GetPosition();
+
+                        bulletPos.x += 30.0f;
+                        bulletPos.y += 10.0f;
+
+                        m_BulletManager.ShootPlayerBullet(bulletPos);
                     }
                     else if (note->GetType() == GREEN)
                     {
@@ -394,25 +418,21 @@ void GameScene::Update()
 
     m_Camera.Update();
 
-    m_Skybox.Update();
+    // ステージ更新
+    if (m_Difficulty == 0)
+    {
+        //m_Sougen.Update();
+    }
+    else
+    {
+        m_Skybox.Update();
+    }
 
     // プレイヤーの手動操作は停止
     // m_Player.Update();
 
     // プレイヤーを自動移動
     m_Player.AutoMove(1.0f / 60.0f);
-
-    // Zキーでプレイヤーの弾を発射
-    if (m_Player.IsShoot())
-    {
-        VECTOR bulletPos = m_Player.GetPosition();
-
-        // プレイヤーの少し前から発射
-        bulletPos.x += 30.0f;
-        bulletPos.y += 10.0f;
-
-        m_BulletManager.ShootPlayerBullet(bulletPos);
-    }
 
     // 弾の移動
     m_BulletManager.Update();
@@ -422,6 +442,24 @@ void GameScene::Update()
 
     // プレイヤーとの当たり判定
     m_BulletManager.CheckPlayerCollision(m_Player);
+
+    // 敵が倒されたら再出現タイマーを開始
+    if (m_Enemy.IsDead() && !m_IsEnemyRespawning)
+    {
+        m_IsEnemyRespawning = true;
+        m_EnemyRespawnTime = GetNowCount();
+    }
+
+    // 3秒経過したら敵を再出現させる
+    if (m_IsEnemyRespawning)
+    {
+        if (GetNowCount() - m_EnemyRespawnTime >= 3000)
+        {
+            m_Enemy.Respawn();
+
+            m_IsEnemyRespawning = false;
+        }
+    }
 
     // 敵も自動移動させる場合
     m_Enemy.AutoMove(1.0f / 60.0f);
@@ -454,12 +492,16 @@ void GameScene::Update()
 
 void GameScene::Draw()
 {
-    m_Skybox.Draw();
-
-    // 草原ステージ描画
-    if (m_StageHandle != -1)
+    // ステージ描画
+    if (m_Difficulty == 0)
     {
-        MV1DrawModel(m_StageHandle);
+        // 簡単：草原
+        //m_Sougen.Draw();
+    }
+    else
+    {
+        // 通常・高難易度：Skybox
+        m_Skybox.Draw();
     }
 
     m_Player.Draw();
@@ -556,18 +598,7 @@ void GameScene::Draw()
 
     DrawFormatString(330,25,GetColor(255, 255, 255),"%d / 100",m_Player.GetHP());
 
-    // HPゲージ背景
-    DrawBox(1280,20,1580,50,GetColor(80, 80, 80),TRUE);
-
-    // HP
-    DrawBox(1280,20,1280 + m_Enemy.GetHP() * 3, 50,GetColor(255, 80, 80),TRUE);
-
-    // 枠
-    DrawBox(1280,20,1580,50, GetColor(255, 255, 255), FALSE);
-
-    // HP表示
-    DrawFormatString(1280,55,GetColor(255, 255, 255),"ENEMY HP : %d / 100",m_Enemy.GetHP());
-
+    
     Note* debugNote = m_NoteManager.GetJudgeNote();
 
     // 分岐選択画面
@@ -607,14 +638,7 @@ void GameScene::Draw()
     // ポーズ画面
     m_Pause.Draw();
 
-    if (m_StageHandle == -1)
-    {
-        DrawString(100, 100,"STAGE LOAD ERROR",GetColor(255, 0, 0));
-    }
-    else
-    {
-        DrawString(100, 100,"STAGE LOAD SUCCESS",GetColor(0, 255, 0));
-    }
+    
 }
 
 void GameScene::End()
@@ -627,16 +651,21 @@ void GameScene::End()
 
     m_Enemy.End();
 
-    if (m_StageHandle != -1)
+    // ステージ解放
+    if (m_Difficulty == 0)
     {
-        MV1DeleteModel(m_StageHandle);
-        m_StageHandle = -1;
+        //m_Sougen.End();
+    }
+    else
+    {
+        m_Skybox.End();
     }
 }
 
 bool GameScene::IsGameClear() const
 {
-    return m_Enemy.IsDead();
+    // 敵の再出現待ち中はゲームクリアにしない
+    return m_Enemy.IsDead() && !m_IsEnemyRespawning;
 }
 
 bool GameScene::IsGameOver() const
