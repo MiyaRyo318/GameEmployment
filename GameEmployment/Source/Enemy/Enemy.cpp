@@ -24,9 +24,17 @@ Enemy::Enemy()
     m_ShootTimer = 120;
 }
 
-void Enemy::Init()
+void Enemy::Init(int difficulty)
 {
-    m_Model = MV1LoadModel("Data/Enemy/Enemy.x");
+    const char* modelPath = "Data/Enemy/Enemy.x";
+
+    // NORMAL‚È‚ç•Ê‚Ì“G‚ðŽg—p
+    if (difficulty == 1)
+    {
+        modelPath = "Data/Enemy/Untitled.x";
+    }
+
+    m_Model = MV1LoadModel(modelPath);
 
     if (m_Model == -1)
     {

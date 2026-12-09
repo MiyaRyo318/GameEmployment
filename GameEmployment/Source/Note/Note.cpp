@@ -113,6 +113,10 @@ void Note::Draw()
     {
         color = GetColor(0, 200, 0);
     }
+    else if (m_Type == BLACK)
+    {
+        color = GetColor(0, 0, 0);
+    }
     else if (m_Type == BRANCH)
     {
         // 分岐ノーツは紫色
@@ -123,11 +127,6 @@ void Note::Draw()
 
     DrawCircle((int)m_X, (int)m_Y, 22, color, TRUE);
 
-    // 分岐ノーツにはBの文字を表示
-    if (m_Type == BRANCH)
-    {
-        DrawString((int)m_X - 7, (int)m_Y - 8,"B", GetColor(255, 255, 255));
-    }
 }
 
 void Note::SetJudge(bool judge)

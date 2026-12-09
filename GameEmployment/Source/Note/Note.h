@@ -7,6 +7,7 @@ enum NoteType
     KA,
     ORANGE,
     GREEN,
+    BLACK,
     RENDAN,
     BRANCH
 };

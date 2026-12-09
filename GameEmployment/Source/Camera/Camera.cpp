@@ -1,6 +1,7 @@
 #include "Camera.h"
 #include "../Skybox/Skybox.h"
 #include "../Scene/GameScene.h"
+#include "../Sougen/Sougen.h"
 
 Camera::Camera()
 {

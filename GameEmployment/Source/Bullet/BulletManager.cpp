@@ -126,14 +126,14 @@ void BulletManager::CheckEnemyCollision(Enemy& enemy)
     }
 }
 
-void BulletManager::ShootEnemyBullet(VECTOR position,int lane)
+void BulletManager::ShootEnemyBullet(VECTOR position, int lane)
 {
     Bullet bullet;
 
-    // 真っすぐプレイヤー方向へ飛ばす
-    VECTOR velocity = VGet(0.0f,0.0f,-5.0f);
+    // プレイヤーがいる左方向へ発射
+    VECTOR velocity = VGet(-5.0f, 0.0f, 0.0f);
 
-    bullet.Create(position,velocity,BULLET_ENEMY);
+    bullet.Create(position, velocity, BULLET_ENEMY);
 
     m_Bullets.push_back(bullet);
 }
@@ -178,6 +178,12 @@ void BulletManager::CheckPlayerCollision(Player& player)
         {
             // プレイヤーに10ダメージ
             player.Damage(10);
+
+            // 命中位置に火花エフェクトを生成
+            HitEffect effect;
+            effect.Create(bulletPos);
+
+            m_HitEffects.push_back(effect);
 
             // 弾を消す
             bullet.Destroy();

@@ -73,7 +73,7 @@ void GameScene::Init(int difficulty)
     m_Player.Init();
 
     // 敵
-    m_Enemy.Init();
+    m_Enemy.Init(m_Difficulty);
 
     m_IsEnemyRespawning = false;
     m_EnemyRespawnTime = 0;
@@ -313,8 +313,10 @@ void GameScene::Update()
 
             case ORANGE:
             case GREEN:
+            case BLACK:
                 canHit = don || ka;
                 break;
+
 
             case BRANCH:
                 canHit = don || ka;
@@ -351,6 +353,15 @@ void GameScene::Update()
                     {
                         m_IsBranchRequested = true;
                     }
+                    else if (note->GetType() == BLACK)
+                    {
+                        // 敵の位置からプレイヤーへ弾を発射
+                        VECTOR bulletPos = m_Enemy.GetPosition();
+
+                        bulletPos.y += 10.0f;
+
+                        m_BulletManager.ShootEnemyBullet(bulletPos, 0);
+                    }
 
                     break;
 
@@ -377,6 +388,14 @@ void GameScene::Update()
                     {
                         m_IsBranchRequested = true;
                     }
+                    else if (note->GetType() == BLACK)
+                    {
+                        VECTOR bulletPos = m_Enemy.GetPosition();
+
+                        bulletPos.y += 10.0f;
+
+                        m_BulletManager.ShootEnemyBullet(bulletPos, 0);
+                    }
 
                     break;
 
@@ -402,6 +421,14 @@ void GameScene::Update()
                     else if (note->GetType() == BRANCH)
                     {
                         m_IsBranchRequested = true;
+                    }
+                    else if (note->GetType() == BLACK)
+                    {
+                        VECTOR bulletPos = m_Enemy.GetPosition();
+
+                        bulletPos.y += 10.0f;
+
+                        m_BulletManager.ShootEnemyBullet(bulletPos, 0);
                     }
 
                     break;
@@ -475,11 +502,25 @@ void GameScene::Update()
 
     m_BulletManager.CheckPlayerCollision(m_Player);
 
+    // MISSになるノーツを確認
+    Note* missNote = m_NoteManager.GetJudgeNote();
+
+    bool isBlackNote = false;
+
+    if (missNote != nullptr)
+    {
+        isBlackNote = (missNote->GetType() == BLACK);
+    }
+
     if (m_NoteManager.AutoMiss(m_CurrentTime))
     {
         m_LastJudge = MISS;
 
-        m_Player.Damage(10);
+        // 黒いノーツ以外はMISSでダメージ
+        if (!isBlackNote)
+        {
+            m_Player.Damage(10);
+        }
     }
 
     if (m_Player.IsDead())

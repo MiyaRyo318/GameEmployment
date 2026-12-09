@@ -38,6 +38,10 @@ bool ScoreLoader::Load(const std::string& fileName)
         {
             data.Type = GREEN;
         }
+        else if (type == "BLACK")
+        {
+            data.Type = BLACK;
+        }
         else if (type == "RENDAN")
         {
             data.Type = RENDAN;

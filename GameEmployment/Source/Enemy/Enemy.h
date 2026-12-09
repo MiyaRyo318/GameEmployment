@@ -1,4 +1,3 @@
-
 #pragma once
 #include "DxLib.h"
 
@@ -8,7 +7,7 @@ public:
 
     Enemy();
 
-    void Init();
+    void Init(int difficulty);
     void Update();
     void Draw();
     void End();
