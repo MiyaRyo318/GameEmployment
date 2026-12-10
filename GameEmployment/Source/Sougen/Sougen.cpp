@@ -5,26 +5,20 @@ Sougen::Sougen()
 {
     m_Model = -1;
 
-    m_Position = VGet(0.0f, 0.0f, 0.0f);
+    m_Position = VGet(0.0f, 5.0f, 0.0f);
 
-    m_Rotation = VGet(0.0f, 0.0f, 0.0f);
+    m_Rotation = VGet(0.0f, 100.0f, 31.6f);
 
-    m_Scale = VGet(1.0f, 1.0f, 1.0f);
+    m_Scale = VGet(7.0f, 7.0f, 7.0f);
 }
 
 void Sougen::Init()
 {
     m_Model = MV1LoadModel("Data/Stage/Sougen.x");
 
-    
     if (m_Model == -1)
     {
-        MessageBox(
-            nullptr,
-            "Sougen.x ÇÃì«Ç›çûÇ›Ç…é∏îsÇµÇ‹ÇµÇΩ",
-            "Sougen Error",
-            MB_OK
-        );
+        MessageBox(nullptr,"Sougen.x ÇÃì«Ç›çûÇ›Ç…é∏îsÇµÇ‹ÇµÇΩ","Sougen Error",MB_OK);
 
         return;
     }

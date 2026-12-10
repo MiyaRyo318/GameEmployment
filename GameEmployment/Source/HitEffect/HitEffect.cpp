@@ -1,4 +1,3 @@
-
 #include "HitEffect.h"
 #include <cstdlib>
 
@@ -21,11 +20,7 @@ void HitEffect::Create(VECTOR position)
         p.position = position;
 
         // ƒ‰ƒ“ƒ_ƒ€‚È•ûŒü‚Ö”ò‚Î‚·
-        p.velocity = VGet(
-            (rand() % 100 - 50) / 10.0f,
-            (rand() % 100 - 50) / 10.0f,
-            (rand() % 100 - 50) / 10.0f
-        );
+        p.velocity = VGet((rand() % 100 - 50) / 10.0f,(rand() % 100 - 50) / 10.0f,(rand() % 100 - 50) / 10.0f);
 
         p.radius = 5.0f;
 

@@ -12,7 +12,7 @@ SE m_SE;
 
 Skybox m_Skybox;
 
-//Sougen m_Sougen;
+Sougen m_Sougen;
 
 GameScene::GameScene()
 {
@@ -61,7 +61,7 @@ void GameScene::Init(int difficulty)
     if (m_Difficulty == 0)
     {
         // 簡単難易度：草原
-        //m_Sougen.Init();
+        m_Sougen.Init();
     }
     else
     {
@@ -120,7 +120,6 @@ void GameScene::Init(int difficulty)
     m_BranchCountdownStart = 0;
     m_BranchPauseStart = 0;
 
-    
 }
 
 void GameScene::Update()
@@ -448,7 +447,7 @@ void GameScene::Update()
     // ステージ更新
     if (m_Difficulty == 0)
     {
-        //m_Sougen.Update();
+        m_Sougen.Update();
     }
     else
     {
@@ -537,7 +536,7 @@ void GameScene::Draw()
     if (m_Difficulty == 0)
     {
         // 簡単：草原
-        //m_Sougen.Draw();
+        m_Sougen.Draw();
     }
     else
     {
@@ -679,7 +678,6 @@ void GameScene::Draw()
     // ポーズ画面
     m_Pause.Draw();
 
-    
 }
 
 void GameScene::End()
@@ -695,7 +693,7 @@ void GameScene::End()
     // ステージ解放
     if (m_Difficulty == 0)
     {
-        //m_Sougen.End();
+        m_Sougen.End();
     }
     else
     {
