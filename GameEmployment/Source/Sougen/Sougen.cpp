@@ -7,7 +7,7 @@ Sougen::Sougen()
 
     m_Position = VGet(0.0f, 5.0f, 0.0f);
 
-    m_Rotation = VGet(0.0f, 100.0f, 31.6f);
+    m_Rotation = VGet(0.0f, 0.0f, 0.0f);
 
     m_Scale = VGet(7.0f, 7.0f, 7.0f);
 }

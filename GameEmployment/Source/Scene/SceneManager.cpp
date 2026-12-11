@@ -51,6 +51,10 @@ void SceneManager::UpdateLoading()
         m_GameOver.Init();
         break;
 
+    case BOSS:
+        m_BossScene.Init();
+        break;
+
     default:
         break;
     }
@@ -82,6 +86,27 @@ void SceneManager::Update()
 
     case GAME:
         m_GameScene.Update();
+
+        // 分岐選択が完了したら遷移
+        if (m_GameScene.IsBranchDecided())
+        {
+            int branch = m_GameScene.GetSelectedBranch();
+
+            m_GameScene.End();
+
+            if (branch == 0)
+            {
+                // ゲームクリア画面へ
+                StartLoading(GAMECLEAR);
+            }
+            else
+            {
+                // ボスステージへ
+                StartLoading(BOSS);
+            }
+
+            break;
+        }
 
         // リトライ
         if (m_GameScene.IsRetry())
@@ -174,6 +199,10 @@ void SceneManager::Draw()
         m_GameOver.Draw();
         break;
 
+    case BOSS:
+        m_BossScene.Draw();
+        break;
+
     case LOADING:
     {
         // 背景
@@ -217,6 +246,7 @@ void SceneManager::End()
     m_GameScene.End();
     m_GameClear.End();
     m_GameOver.End();
+    m_BossScene.End();
 }
 
 bool SceneManager::IsExit() const

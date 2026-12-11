@@ -15,6 +15,9 @@ Enemy::Enemy()
 
     m_IsDead = false;
 
+    m_MaxHP = 100;
+    m_HP = m_MaxHP;
+
     m_MoveLane = 0;
     m_MoveTimer = 180;
 
@@ -57,10 +60,27 @@ void Enemy::Init(int difficulty)
     MV1SetScale(m_Model, m_Scale);
 
     m_AttackTimer = 180;
-    m_IsDead = false;
     m_MoveLane = 0;
     m_MoveTimer = 180;
     m_ShootTimer = 120;
+
+    m_IsDead = false;
+
+    // 難易度によって敵の最大HPを変更
+    if (difficulty == 0)
+    {
+        m_MaxHP = 50;   // 簡単
+    }
+    else if (difficulty == 1)
+    {
+        m_MaxHP = 100;  // 普通
+    }
+    else if (difficulty == 2)
+    {
+        m_MaxHP = 120;  // 難しい
+    }
+
+    m_HP = m_MaxHP;
 }
 
 void Enemy::Update()
@@ -97,17 +117,27 @@ int Enemy::GetAttackLane() const
 
 void Enemy::Damage(int damage)
 {
-    // ダメージ量に関係なく一撃で倒れる
-    if (!m_IsDead)
+    if (m_IsDead) return;
+
+    // HPを減らす
+    m_HP -= damage;
+
+    // HPが0以下になったら倒す
+    if (m_HP <= 0)
     {
+        m_HP = 0;
         m_IsDead = true;
     }
 }
 
 int Enemy::GetHP() const
 {
-    // 既存のGameSceneとの互換用
-    return m_IsDead ? 0 : 100;
+    return m_HP;
+}
+
+int Enemy::GetMaxHP() const
+{
+    return m_MaxHP;
 }
 
 bool Enemy::IsDead() const

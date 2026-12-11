@@ -32,6 +32,12 @@ public:
 
     bool IsBranchRequested() const;
 
+    // 分岐選択が完了したか
+    bool IsBranchDecided() const;
+
+    // 選択した分岐先
+    int GetSelectedBranch() const;
+
     // ポーズ結果
     bool IsRetry() const;
     bool IsReturnTitle() const;
@@ -92,6 +98,9 @@ private:
     // 敵の再出現管理
     bool m_IsEnemyRespawning;
     int m_EnemyRespawnTime;
+
+    // 分岐決定フラグ
+    bool m_IsBranchDecided;
 
     // ステージ
     int m_StageHandle;

@@ -3,6 +3,7 @@
 #include "TitleScene.h"
 #include "GameClear.h"
 #include "GameOver.h"
+#include "BossScene.h"
 
 enum SceneType
 {
@@ -12,6 +13,7 @@ enum SceneType
     GAMEOVER,
     RESULT,
     STAGESELECT,
+    BOSS,
     LOADING
 };
 
@@ -40,6 +42,8 @@ private:
     GameClear m_GameClear;
 
     GameOver m_GameOver;
+
+    BossScene m_BossScene;
 
     bool m_IsExit;
 

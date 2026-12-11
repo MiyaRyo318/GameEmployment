@@ -33,6 +33,8 @@ GameScene::GameScene()
     m_IsBranchSelecting = false;
     m_SelectedBranch = 0;
 
+    m_IsBranchDecided = false;
+
     m_IsEnemyRespawning = false;
     m_EnemyRespawnTime = 0;
 }
@@ -119,7 +121,7 @@ void GameScene::Init(int difficulty)
     m_IsBranchCountdown = false;
     m_BranchCountdownStart = 0;
     m_BranchPauseStart = 0;
-
+    m_IsBranchDecided = false;
 }
 
 void GameScene::Update()
@@ -130,6 +132,10 @@ void GameScene::Update()
     if (m_IsBranchRequested && !m_IsBranchSelecting)
     {
         m_IsBranchSelecting = true;
+
+        // 分岐要求をリセット
+        m_IsBranchRequested = false;
+
         m_SelectedBranch = 0;
 
         // 停止時刻を記録
@@ -179,8 +185,10 @@ void GameScene::Update()
 
             m_IsBranchCountdown = false;
 
-            // BGM再開
-            m_Sound.PlayBGM();
+            // 分岐決定完了
+            m_IsBranchDecided = true;
+
+            // BGMは次のシーンへ移るため再開しない
         }
 
         return;
@@ -324,8 +332,7 @@ void GameScene::Update()
 
             if (canHit)
             {
-                JudgeType judge =
-                    m_Judge.Judge(note->GetHitTime(), m_CurrentTime);
+                JudgeType judge = m_Judge.Judge(note->GetHitTime(), m_CurrentTime);
 
                 switch (judge)
                 {
@@ -469,24 +476,6 @@ void GameScene::Update()
     // プレイヤーとの当たり判定
     m_BulletManager.CheckPlayerCollision(m_Player);
 
-    // 敵が倒されたら再出現タイマーを開始
-    if (m_Enemy.IsDead() && !m_IsEnemyRespawning)
-    {
-        m_IsEnemyRespawning = true;
-        m_EnemyRespawnTime = GetNowCount();
-    }
-
-    // 3秒経過したら敵を再出現させる
-    if (m_IsEnemyRespawning)
-    {
-        if (GetNowCount() - m_EnemyRespawnTime >= 3000)
-        {
-            m_Enemy.Respawn();
-
-            m_IsEnemyRespawning = false;
-        }
-    }
-
     // 敵も自動移動させる場合
     m_Enemy.AutoMove(1.0f / 60.0f);
 
@@ -515,10 +504,23 @@ void GameScene::Update()
     {
         m_LastJudge = MISS;
 
-        // 黒いノーツ以外はMISSでダメージ
+        // 黒いノーツ以外はMISSで処理
         if (!isBlackNote)
         {
-            m_Player.Damage(10);
+            if (!m_Enemy.IsDead())
+            {
+                // 敵が生きている場合は弾だけ発射
+                VECTOR bulletPos = m_Enemy.GetPosition();
+
+                bulletPos.y += 10.0f;
+
+                m_BulletManager.ShootEnemyBullet(bulletPos, 0);
+            }
+            else
+            {
+                // 敵を倒した後は直接10ダメージ
+                m_Player.Damage(10);
+            }
         }
     }
 
@@ -638,6 +640,38 @@ void GameScene::Draw()
 
     DrawFormatString(330,25,GetColor(255, 255, 255),"%d / 100",m_Player.GetHP());
 
+    // 敵のHPゲージ背景
+    DrawBox(1280, 20, 1580, 50, GetColor(80, 80, 80), TRUE);
+
+    // 敵のHP情報
+    int enemyHP = m_Enemy.GetHP();
+    int enemyMaxHP = m_Enemy.GetMaxHP();
+
+    // HP割合を計算
+    float enemyHPRate = (float)enemyHP / enemyMaxHP;
+
+    // ゲージの長さを計算
+    int enemyGaugeWidth = (int)(300 * enemyHPRate);
+
+    // 敵のHPゲージ
+    DrawBox(
+        1280, 20,
+        1280 + enemyGaugeWidth, 50,
+        GetColor(255, 0, 0), TRUE
+    );
+
+    // 枠
+    DrawBox(1280, 20, 1580, 50, GetColor(255, 255, 255), FALSE);
+
+    // 敵の名前とHP表示
+    DrawString(1280, 55, "ENEMY", GetColor(255, 255, 255));
+
+    DrawFormatString(
+        1450, 55,
+        GetColor(255, 255, 255),
+        "%d / %d",
+        enemyHP, enemyMaxHP
+    );
     
     Note* debugNote = m_NoteManager.GetJudgeNote();
 
@@ -703,8 +737,7 @@ void GameScene::End()
 
 bool GameScene::IsGameClear() const
 {
-    // 敵の再出現待ち中はゲームクリアにしない
-    return m_Enemy.IsDead() && !m_IsEnemyRespawning;
+    return false;
 }
 
 bool GameScene::IsGameOver() const
@@ -712,9 +745,16 @@ bool GameScene::IsGameOver() const
     return m_Player.IsDead();
 }
 
-bool GameScene::IsBranchRequested() const
+// 分岐選択が完了したか
+bool GameScene::IsBranchDecided() const
 {
-    return m_IsBranchRequested;
+    return m_IsBranchDecided;
+}
+
+// 選択した分岐先を取得
+int GameScene::GetSelectedBranch() const
+{
+    return m_SelectedBranch;
 }
 
 bool GameScene::IsRetry() const

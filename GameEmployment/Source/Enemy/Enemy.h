@@ -20,6 +20,8 @@ public:
     int GetHP() const;
     bool IsDead() const;
 
+    int GetMaxHP() const;
+
     // “G‚ð•œŠˆ‚³‚¹‚é
     void Respawn();
 
@@ -53,6 +55,10 @@ private:
 
     // “G‚ª“|‚³‚ê‚½‚©‚Ç‚¤‚©
     bool m_IsDead;
+
+    // “G‚ÌHP
+    int m_MaxHP;
+    int m_HP;
 
     int m_MoveLane;
     int m_MoveTimer;

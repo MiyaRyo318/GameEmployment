@@ -126,6 +126,9 @@
     <ClCompile Include="Source\Sougen\Sougen.cpp">
       <Filter>Source\Sougen</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Scene\BossScene.cpp">
+      <Filter>Source\Scene</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Scene\SceneManager.h">
@@ -196,6 +199,9 @@
     </ClInclude>
     <ClInclude Include="Source\Sougen\Sougen.h">
       <Filter>Source\Sougen</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Scene\BossScene.h">
+      <Filter>Source\Scene</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
