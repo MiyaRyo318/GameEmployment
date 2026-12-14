@@ -69,6 +69,11 @@ private:
 
     int m_Difficulty;
 
+    // スコア・コンボ
+    int m_Score;
+    int m_Combo;
+    int m_MaxCombo;
+
     JudgeType m_LastJudge = NONE;
 
     Pause m_Pause;

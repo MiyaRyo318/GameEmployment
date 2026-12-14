@@ -52,6 +52,9 @@
     <Filter Include="Source\Sougen">
       <UniqueIdentifier>{6aa3df39-7ff4-4670-99cc-8ceafd7f664b}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source\Utyuu">
+      <UniqueIdentifier>{749a6299-147d-436d-8eac-de2b26c4efdd}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source\Main.cpp">
@@ -129,6 +132,9 @@
     <ClCompile Include="Source\Scene\BossScene.cpp">
       <Filter>Source\Scene</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Utyuu\Utyuu.cpp">
+      <Filter>Source\Utyuu</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Scene\SceneManager.h">
@@ -202,6 +208,9 @@
     </ClInclude>
     <ClInclude Include="Source\Scene\BossScene.h">
       <Filter>Source\Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Utyuu\Utyuu.h">
+      <Filter>Source\Utyuu</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

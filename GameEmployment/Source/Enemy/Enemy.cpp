@@ -30,10 +30,15 @@ void Enemy::Init(int difficulty)
 {
     const char* modelPath = "Data/Enemy/Enemy.x";
 
-    // NORMALなら別の敵を使用
+    // 普通難易度
     if (difficulty == 1)
     {
         modelPath = "Data/Enemy/Untitled.x";
+    }
+    // 難しい難易度
+    else if (difficulty == 2)
+    {
+        modelPath = "Data/Enemy/hardenemy.x";
     }
 
     m_Model = MV1LoadModel(modelPath);
@@ -44,9 +49,18 @@ void Enemy::Init(int difficulty)
         return;
     }
 
-    // 画面右側の外から登場
     m_Position = VGet(600.0f, 80.0f, 0.0f);
-    m_Rotation = VGet(0.0f, -53.5f, 0.0f);
+
+    // 難しい難易度だけ敵の向きを反転
+    if (difficulty == 2)
+    {
+        m_Rotation = VGet(0.0f, -53.5f + DX_PI_F, 0.0f);
+    }
+    else
+    {
+        m_Rotation = VGet(0.0f, -53.5f, 0.0f);
+    }
+
     m_Scale = VGet(20.0f, 20.0f, 20.0f);
 
     // 出現中

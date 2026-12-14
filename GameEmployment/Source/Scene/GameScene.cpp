@@ -122,6 +122,11 @@ void GameScene::Init(int difficulty)
     m_BranchCountdownStart = 0;
     m_BranchPauseStart = 0;
     m_IsBranchDecided = false;
+
+    // スコア・コンボ初期化
+    m_Score = 0;
+    m_Combo = 0;
+    m_MaxCombo = 0;
 }
 
 void GameScene::Update()
@@ -341,6 +346,18 @@ void GameScene::Update()
                     note->SetJudge(true);
                     m_LastJudge = PERFECT;
 
+                    // スコア加算
+                    m_Score += 1000;
+
+                    // コンボ加算
+                    m_Combo++;
+
+                    // 最大コンボ更新
+                    if (m_Combo > m_MaxCombo)
+                    {
+                        m_MaxCombo = m_Combo;
+                    }
+
                     if (note->GetType() == ORANGE)
                     {
                         // プレイヤーの位置から弾を発射
@@ -376,6 +393,14 @@ void GameScene::Update()
                     note->SetJudge(true);
                     m_LastJudge = GREAT;
 
+                    m_Score += 700;
+                    m_Combo++;
+
+                    if (m_Combo > m_MaxCombo)
+                    {
+                        m_MaxCombo = m_Combo;
+                    }
+
                     if (note->GetType() == ORANGE)
                     {
                         // プレイヤーの位置から弾を発射
@@ -410,6 +435,14 @@ void GameScene::Update()
                     note->SetJudge(true);
                     m_LastJudge = GOOD;
 
+                    m_Score += 500;
+                    m_Combo++;
+
+                    if (m_Combo > m_MaxCombo)
+                    {
+                        m_MaxCombo = m_Combo;
+                    }
+
                     if (note->GetType() == ORANGE)
                     {
                         // プレイヤーの位置から弾を発射
@@ -443,6 +476,9 @@ void GameScene::Update()
                     break;
 
                 case MISS:
+
+                    m_Combo = 0;
+
                     break;
                 }
             }
@@ -504,9 +540,12 @@ void GameScene::Update()
     {
         m_LastJudge = MISS;
 
-        // 黒いノーツ以外はMISSで処理
+        // 黒いノーツ以外はMISS処理
         if (!isBlackNote)
         {
+            // コンボをリセット
+            m_Combo = 0;
+
             if (!m_Enemy.IsDead())
             {
                 // 敵が生きている場合は弾だけ発射
@@ -654,11 +693,7 @@ void GameScene::Draw()
     int enemyGaugeWidth = (int)(300 * enemyHPRate);
 
     // 敵のHPゲージ
-    DrawBox(
-        1280, 20,
-        1280 + enemyGaugeWidth, 50,
-        GetColor(255, 0, 0), TRUE
-    );
+    DrawBox(1280, 20,1280 + enemyGaugeWidth, 50,GetColor(255, 0, 0), TRUE);
 
     // 枠
     DrawBox(1280, 20, 1580, 50, GetColor(255, 255, 255), FALSE);
@@ -666,12 +701,16 @@ void GameScene::Draw()
     // 敵の名前とHP表示
     DrawString(1280, 55, "ENEMY", GetColor(255, 255, 255));
 
-    DrawFormatString(
-        1450, 55,
-        GetColor(255, 255, 255),
-        "%d / %d",
-        enemyHP, enemyMaxHP
-    );
+    DrawFormatString(1450, 55,GetColor(255, 255, 255),"%d / %d",enemyHP, enemyMaxHP);
+
+    // スコア表示
+    DrawFormatString(1300, 50, GetColor(255, 255, 255),"SCORE : %d", m_Score);
+
+    // コンボ表示
+    DrawFormatString(1300, 90, GetColor(255, 255, 0),"COMBO : %d", m_Combo);
+
+    // 最大コンボ表示
+    DrawFormatString(1300, 130, GetColor(0, 255, 255),"MAX COMBO : %d", m_MaxCombo);
     
     Note* debugNote = m_NoteManager.GetJudgeNote();
 
@@ -711,7 +750,6 @@ void GameScene::Draw()
 
     // ポーズ画面
     m_Pause.Draw();
-
 }
 
 void GameScene::End()
