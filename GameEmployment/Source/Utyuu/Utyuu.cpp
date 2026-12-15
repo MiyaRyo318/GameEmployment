@@ -6,8 +6,10 @@ Utyuu::Utyuu()
     m_Model = -1;
 
     m_Position = VGet(0.0f, 0.0f, 0.0f);
+
     m_Rotation = VGet(0.0f, 0.0f, 0.0f);
-    m_Scale = VGet(7.0f, 7.0f, 7.0f);
+
+    m_Scale = VGet(20.0f, 20.0f, 20.0f);
 }
 
 void Utyuu::Init()
@@ -21,11 +23,11 @@ void Utyuu::Init()
         return;
     }
 
-    MessageBox(NULL,"Utyuu.x LOAD SUCCESS","Utyuu",MB_OK);
+    MV1SetPosition(m_Model, m_Position);
 
-    MV1SetPosition(m_Model, VGet(0.0f, 0.0f, 0.0f));
-    MV1SetRotationXYZ(m_Model, VGet(0.0f, 0.0f, 0.0f));
-    MV1SetScale(m_Model, VGet(1.0f, 1.0f, 1.0f));
+    MV1SetRotationXYZ(m_Model, m_Rotation);
+
+    MV1SetScale(m_Model, m_Scale);
 }
 
 void Utyuu::Update()

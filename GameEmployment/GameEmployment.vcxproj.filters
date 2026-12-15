@@ -135,6 +135,9 @@
     <ClCompile Include="Source\Utyuu\Utyuu.cpp">
       <Filter>Source\Utyuu</Filter>
     </ClCompile>
+    <ClCompile Include="Source\HitEffect\NoteHitEffect.cpp">
+      <Filter>Source\HitEffect</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Scene\SceneManager.h">
@@ -211,6 +214,9 @@
     </ClInclude>
     <ClInclude Include="Source\Utyuu\Utyuu.h">
       <Filter>Source\Utyuu</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\HitEffect\NoteHitEffect.h">
+      <Filter>Source\HitEffect</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

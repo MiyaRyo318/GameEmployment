@@ -10,6 +10,7 @@
 #include "../Bullet/BulletManager.h"
 #include "../Pause/Pause.h"
 #include "../Sougen/Sougen.h"
+#include "../HitEffect/NoteHitEffect.h"
 
 class GameScene
 {
@@ -60,6 +61,7 @@ private:
 
     BulletManager m_BulletManager;
 
+    NoteHitEffect m_NoteHitEffect;
 
     int m_StartTime;
 

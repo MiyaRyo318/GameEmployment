@@ -7,12 +7,16 @@
 #include "../Skybox/Skybox.h"
 #include "../Pause/Pause.h"
 #include "../Sougen/Sougen.h"
+#include "../Utyuu/Utyuu.h"
+#include "../HitEffect/NoteHitEffect.h"
 
 SE m_SE;
 
 Skybox m_Skybox;
 
 Sougen m_Sougen;
+
+Utyuu m_Utyuu;
 
 GameScene::GameScene()
 {
@@ -346,6 +350,13 @@ void GameScene::Update()
                     note->SetJudge(true);
                     m_LastJudge = PERFECT;
 
+                    // 判定位置のスクリーン座標を3D座標に変換
+                    VECTOR effectPos = ConvScreenPosToWorldPos(
+                        VGet(200.0f, 650.0f, 0.5f)
+                    );
+
+                    m_NoteHitEffect.Create(effectPos);
+
                     // スコア加算
                     m_Score += 1000;
 
@@ -384,6 +395,8 @@ void GameScene::Update()
                         bulletPos.y += 10.0f;
 
                         m_BulletManager.ShootEnemyBullet(bulletPos, 0);
+
+                        m_Combo = 0;
                     }
 
                     break;
@@ -392,6 +405,12 @@ void GameScene::Update()
 
                     note->SetJudge(true);
                     m_LastJudge = GREAT;
+
+                    VECTOR greatEffectPos = ConvScreenPosToWorldPos(
+                        VGet(200.0f, 650.0f, 0.5f)
+                    );
+
+                    m_NoteHitEffect.Create(greatEffectPos);
 
                     m_Score += 700;
                     m_Combo++;
@@ -426,6 +445,8 @@ void GameScene::Update()
                         bulletPos.y += 10.0f;
 
                         m_BulletManager.ShootEnemyBullet(bulletPos, 0);
+
+                        m_Combo = 0;
                     }
 
                     break;
@@ -434,6 +455,12 @@ void GameScene::Update()
 
                     note->SetJudge(true);
                     m_LastJudge = GOOD;
+
+                    VECTOR goodEffectPos = ConvScreenPosToWorldPos(
+                        VGet(200.0f, 650.0f, 0.5f)
+                    );
+
+                    m_NoteHitEffect.Create(goodEffectPos);
 
                     m_Score += 500;
                     m_Combo++;
@@ -468,6 +495,8 @@ void GameScene::Update()
                         bulletPos.y += 10.0f;
 
                         m_BulletManager.ShootEnemyBullet(bulletPos, 0);
+
+                        m_Combo = 0;
                     }
 
                     break;
@@ -569,6 +598,7 @@ void GameScene::Update()
     }
 
     m_NoteManager.Update(m_CurrentTime);
+    m_NoteHitEffect.Update();
 }
 
 void GameScene::Draw()
@@ -750,6 +780,8 @@ void GameScene::Draw()
 
     // ポーズ画面
     m_Pause.Draw();
+
+    m_NoteHitEffect.Draw();
 }
 
 void GameScene::End()
