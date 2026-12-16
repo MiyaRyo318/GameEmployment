@@ -757,8 +757,8 @@ void GameScene::Draw()
         // Bルート
         int colorB = (m_SelectedBranch == 1)? GetColor(255, 255, 0): GetColor(180, 180, 180);
 
-        DrawString(550, 450, "A ROUTE", colorA);
-        DrawString(950, 450, "B ROUTE", colorB);
+        DrawString(550, 450, "ゲームクリア", colorA);
+        DrawString(950, 450, "ボス戦", colorB);
 
         DrawString(600, 540,"LEFT / RIGHT : SELECT",GetColor(255, 255, 255));
 

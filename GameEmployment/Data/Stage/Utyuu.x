@@ -5,8 +5,8 @@ Material Material.001 {
 	0.200000;0.200000;0.200000;;
 	1.000000;1.000000;1.000000;;
 	TextureFilename {
-		"Skybox\Utyuu.png";
-	}
+    "Utyuu.png";
+}
 }
 Frame Sphere {
 	FrameTransformMatrix {

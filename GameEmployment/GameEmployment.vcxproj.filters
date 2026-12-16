@@ -55,6 +55,9 @@
     <Filter Include="Source\Utyuu">
       <UniqueIdentifier>{749a6299-147d-436d-8eac-de2b26c4efdd}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source\Rasubosu">
+      <UniqueIdentifier>{c3d7d375-86e7-4ae0-85fa-e8a774c15ec1}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source\Main.cpp">
@@ -138,6 +141,9 @@
     <ClCompile Include="Source\HitEffect\NoteHitEffect.cpp">
       <Filter>Source\HitEffect</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Rasubosu\Rasubosu.cpp">
+      <Filter>Source\Rasubosu</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Scene\SceneManager.h">
@@ -217,6 +223,9 @@
     </ClInclude>
     <ClInclude Include="Source\HitEffect\NoteHitEffect.h">
       <Filter>Source\HitEffect</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Rasubosu\Rasubosu.h">
+      <Filter>Source\Rasubosu</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
