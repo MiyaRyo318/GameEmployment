@@ -190,3 +190,38 @@ void BulletManager::CheckPlayerCollision(Player& player)
         }
     }
 }
+
+void BulletManager::CheckRasubosuCollision(Rasubosu& rasubosu)
+{
+    if (rasubosu.IsDead()) return;
+
+    VECTOR bossPos = rasubosu.GetPosition();
+    float bossRadius = rasubosu.GetCollisionRadius();
+
+    for (auto& bullet : m_Bullets)
+    {
+        if (bullet.GetOwner() != BULLET_PLAYER || bullet.IsDead())
+        {
+            continue;
+        }
+
+        VECTOR bulletPos = bullet.GetPosition();
+
+        float dx = bossPos.x - bulletPos.x;
+        float dy = bossPos.y - bulletPos.y;
+        float dz = bossPos.z - bulletPos.z;
+
+        float distance = sqrtf(dx * dx + dy * dy + dz * dz);
+
+        if (distance <= bossRadius + 10.0f)
+        {
+            rasubosu.Damage(10);
+
+            HitEffect effect;
+            effect.Create(bulletPos);
+            m_HitEffects.push_back(effect);
+
+            bullet.Destroy();
+        }
+    }
+}

@@ -12,22 +12,25 @@ Skybox::Skybox()
     m_Scale = VGet(20.0f,20.0f,20.0f);
 }
 
-void Skybox::Init()
+void Skybox::Init(const char* filePath)
 {
-    m_Model = MV1LoadModel("Data/Skybox/Skybox.x");
+    m_Model = MV1LoadModel(filePath);
 
     if (m_Model == -1)
     {
-        MessageBox(nullptr,"Skybox.x ÇÃì«Ç›çûÇ›Ç…é∏îsÇµÇ‹ÇµÇΩ","Skybox Error",MB_OK);
-
+        MessageBox(nullptr, "ÉÇÉfÉãì«Ç›çûÇ›é∏îs", "Error", MB_OK);
         return;
     }
 
-    MV1SetPosition(m_Model,m_Position);
+    int texNum = MV1GetTextureNum(m_Model);
 
-    MV1SetRotationXYZ(m_Model,m_Rotation);
+    TCHAR message[256];
+    _stprintf_s(message, TEXT("TextureNum = %d"), texNum);
+    MessageBox(nullptr, message, TEXT("Texture Check"), MB_OK);
 
-    MV1SetScale(m_Model,m_Scale);
+    MV1SetPosition(m_Model, m_Position);
+    MV1SetRotationXYZ(m_Model, m_Rotation);
+    MV1SetScale(m_Model, m_Scale);
 }
 
 void Skybox::Update()
@@ -40,6 +43,7 @@ void Skybox::Draw()
     if (m_Model != -1)
     {
         MV1DrawModel(m_Model);
+    
     }
 }
 

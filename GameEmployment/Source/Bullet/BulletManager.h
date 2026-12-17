@@ -5,6 +5,7 @@
 #include "../Player/Player.h"
 #include <vector>
 #include "../HitEffect/HitEffect.h"
+#include "../Rasubosu/Rasubosu.h"
 
 class BulletManager
 {
@@ -31,6 +32,8 @@ public:
 
     // “G’e‚ÆƒvƒŒƒCƒ„[‚Ì“–‚½‚è”»’è
     void CheckPlayerCollision(Player& player);
+
+    void CheckRasubosuCollision(Rasubosu& rasubosu);
 
 private:
 

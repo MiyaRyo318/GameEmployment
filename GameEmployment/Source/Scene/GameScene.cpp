@@ -63,16 +63,22 @@ void GameScene::Init(int difficulty)
     // カメラ
     m_Camera.Init();
 
+
     // ステージ読み込み
     if (m_Difficulty == 0)
     {
-        // 簡単難易度：草原
-        m_Sougen.Init();
+        // EASY：以前のSkybox
+        m_Skybox.Init("Data/Skybox/Skybox.x");
     }
-    else
+    else if (m_Difficulty == 1)
     {
-        // 通常・高難易度：Skybox
-        m_Skybox.Init();
+        // NORMAL：夜空
+        m_Skybox.Init("Data/Skybox/Night.x");
+    }
+    else if (m_Difficulty == 2)
+    {
+        // HARD：火山
+        m_Skybox.Init("Data/Skybox/Kazan.x");
     }
 
     // プレイヤー
@@ -516,15 +522,10 @@ void GameScene::Update()
 
     m_Camera.Update();
 
+
     // ステージ更新
-    if (m_Difficulty == 0)
-    {
-        m_Sougen.Update();
-    }
-    else
-    {
-        m_Skybox.Update();
-    }
+    m_Skybox.Update();
+
 
     // プレイヤーの手動操作は停止
     // m_Player.Update();
@@ -603,17 +604,10 @@ void GameScene::Update()
 
 void GameScene::Draw()
 {
+
     // ステージ描画
-    if (m_Difficulty == 0)
-    {
-        // 簡単：草原
-        m_Sougen.Draw();
-    }
-    else
-    {
-        // 通常・高難易度：Skybox
-        m_Skybox.Draw();
-    }
+    m_Skybox.Draw();
+
 
     m_Player.Draw();
 
@@ -794,15 +788,10 @@ void GameScene::End()
 
     m_Enemy.End();
 
+
     // ステージ解放
-    if (m_Difficulty == 0)
-    {
-        m_Sougen.End();
-    }
-    else
-    {
-        m_Skybox.End();
-    }
+    m_Skybox.End();
+
 }
 
 bool GameScene::IsGameClear() const

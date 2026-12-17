@@ -1,3 +1,4 @@
+
 #include "Rasubosu.h"
 
 Rasubosu::Rasubosu()
@@ -10,10 +11,17 @@ Rasubosu::Rasubosu()
 
     m_IsEntering = false;
     m_EnterSpeed = 250.0f;
+
+    m_MaxHP = 300;
+    m_HP = m_MaxHP;
+
+    m_CollisionRadius = 50.0f;
 }
 
 void Rasubosu::Init()
 {
+    m_HP = m_MaxHP;
+
     m_Model = MV1LoadModel("Data/Enemy/Rasubosu.x");
 
     if (m_Model == -1)
@@ -24,8 +32,8 @@ void Rasubosu::Init()
 
     printfDx("Rasubosu.x LOAD SUCCESS\n");
 
-    // ラスボスの位置
-    m_Position = VGet(200.0f, 80.0f, 0.0f);
+    m_TargetPosition = VGet(300.0f, 80.0f, 0.0f);
+    m_Position = m_TargetPosition;
 
     m_Rotation = VGet(
         0.0f,
@@ -33,9 +41,9 @@ void Rasubosu::Init()
         0.0f
     );
 
-    // 通常敵と同じ大きさ
     m_Scale = VGet(20.0f, 20.0f, 20.0f);
 
+    m_IsEntering = false;
 
     MV1SetPosition(m_Model, m_Position);
     MV1SetRotationXYZ(m_Model, m_Rotation);
@@ -44,12 +52,11 @@ void Rasubosu::Init()
 
 void Rasubosu::Update()
 {
-    // 後でボスの動きを追加する
 }
 
 void Rasubosu::Draw()
 {
-    if (m_Model != -1)
+    if (m_Model != -1 && !IsDead())
     {
         MV1DrawModel(m_Model);
     }
@@ -62,4 +69,45 @@ void Rasubosu::Release()
         MV1DeleteModel(m_Model);
         m_Model = -1;
     }
+}
+
+// ダメージ
+void Rasubosu::Damage(int damage)
+{
+    m_HP -= damage;
+
+    if (m_HP < 0)
+    {
+        m_HP = 0;
+    }
+}
+
+// HP取得
+int Rasubosu::GetHP() const
+{
+    return m_HP;
+}
+
+// 最大HP取得
+int Rasubosu::GetMaxHP() const
+{
+    return m_MaxHP;
+}
+
+// 撃破判定
+bool Rasubosu::IsDead() const
+{
+    return m_HP <= 0;
+}
+
+// 位置取得
+VECTOR Rasubosu::GetPosition() const
+{
+    return m_Position;
+}
+
+// 当たり判定半径取得
+float Rasubosu::GetCollisionRadius() const
+{
+    return m_CollisionRadius;
 }

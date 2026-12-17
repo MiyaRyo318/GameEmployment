@@ -7,7 +7,7 @@ public:
 
     Skybox();
 
-    void Init();
+    void Init(const char* filePath);
     void Update();
     void Draw();
     void End();

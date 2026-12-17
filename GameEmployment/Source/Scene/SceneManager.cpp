@@ -174,6 +174,10 @@ void SceneManager::Update()
         UpdateLoading();
         break;
 
+    case BOSS:
+        m_BossScene.Update();
+        break;
+
     case RESULT:
         break;
     }
@@ -181,6 +185,12 @@ void SceneManager::Update()
 
 void SceneManager::Draw()
 {
+    DrawFormatString(
+        20, 20,
+        GetColor(255, 255, 0),
+        "CURRENT SCENE : %d",
+        (int)m_Scene
+    );
     switch (m_Scene)
     {
     case TITLE:

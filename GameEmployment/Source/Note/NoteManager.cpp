@@ -19,17 +19,28 @@ void NoteManager::Init(const char* scorePath)
 
     if (!m_ScoreLoader.Load(scorePath))
     {
+        printfDx("SCORE LOAD FAILED: %s\n", scorePath);
         return;
     }
 
     const auto& score = m_ScoreLoader.GetScore();
 
+    printfDx(
+        "SCORE LOAD SUCCESS: %s / NoteCount: %d\n",
+        scorePath,
+        (int)score.size()
+    );
+
     for (const auto& note : score)
     {
-        AddNote(note.HitTime, note.Type, NOTE_Y, note.Duration);
+        AddNote(
+            note.HitTime,
+            note.Type,
+            NOTE_Y,
+            note.Duration
+        );
     }
 }
-
 
 void NoteManager::Update(float currentTime)
 {

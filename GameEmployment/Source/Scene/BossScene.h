@@ -8,6 +8,7 @@
 #include "../Player/Player.h"
 #include "../HitEffect/NoteHitEffect.h"
 #include "../Rasubosu/Rasubosu.h"
+#include "../Bullet/BulletManager.h"
 
 class BossScene
 {
@@ -36,6 +37,8 @@ private:
 
     // プレイヤー
     Player m_Player;
+
+    BulletManager m_BulletManager;
 
     // ノーツヒットエフェクト
     NoteHitEffect m_NoteHitEffect;

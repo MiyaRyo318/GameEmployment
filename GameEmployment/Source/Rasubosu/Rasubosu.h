@@ -15,6 +15,13 @@ private:
     bool m_IsEntering;
     float m_EnterSpeed;
 
+    // HPŠÇ—
+    int m_HP;
+    int m_MaxHP;
+
+    // “–‚½‚è”»’è
+    float m_CollisionRadius;
+
 public:
     Rasubosu();
 
@@ -22,4 +29,14 @@ public:
     void Update();
     void Draw();
     void Release();
+
+    // HPŠÖ˜A
+    void Damage(int damage);
+    int GetHP() const;
+    int GetMaxHP() const;
+    bool IsDead() const;
+
+    // “–‚½‚è”»’èŠÖ˜A
+    VECTOR GetPosition() const;
+    float GetCollisionRadius() const;
 };
