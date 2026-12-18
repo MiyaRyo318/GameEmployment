@@ -94,15 +94,58 @@ void SceneManager::Update()
 
             m_GameScene.End();
 
+            // ゲームクリア
             if (branch == 0)
             {
-                // ゲームクリア画面へ
                 StartLoading(GAMECLEAR);
             }
-            else
+
+            // EASYの場合
+            else if (m_SelectedDifficulty == 0)
             {
-                // ボスステージへ
-                StartLoading(BOSS);
+                if (branch == 1)
+                {
+                    // NORMALへ
+                    m_SelectedDifficulty = 1;
+                    StartLoading(GAME);
+                }
+                else if (branch == 2)
+                {
+                    // HARDへ
+                    m_SelectedDifficulty = 2;
+                    StartLoading(GAME);
+                }
+                else if (branch == 3)
+                {
+                    // ボス戦へ
+                    StartLoading(BOSS);
+                }
+            }
+
+            // NORMALの場合
+            else if (m_SelectedDifficulty == 1)
+            {
+                if (branch == 1)
+                {
+                    // HARDへ
+                    m_SelectedDifficulty = 2;
+                    StartLoading(GAME);
+                }
+                else if (branch == 2)
+                {
+                    // ボス戦へ
+                    StartLoading(BOSS);
+                }
+            }
+
+            // HARDの場合
+            else if (m_SelectedDifficulty == 2)
+            {
+                if (branch == 1)
+                {
+                    // ボス戦へ
+                    StartLoading(BOSS);
+                }
             }
 
             break;
@@ -176,6 +219,22 @@ void SceneManager::Update()
 
     case BOSS:
         m_BossScene.Update();
+
+        // プレイヤーのHPが0ならゲームオーバー
+        if (m_BossScene.IsGameOver())
+        {
+            m_BossScene.End();
+
+            m_GameOver.Init();
+            m_Scene = GAMEOVER;
+        }
+        // ボスのHPが0ならゲームクリア
+        else if (m_BossScene.IsGameClear())
+        {
+            m_BossScene.End();
+            StartLoading(GAMECLEAR);
+        }
+
         break;
 
     case RESULT:
@@ -185,12 +244,7 @@ void SceneManager::Update()
 
 void SceneManager::Draw()
 {
-    DrawFormatString(
-        20, 20,
-        GetColor(255, 255, 0),
-        "CURRENT SCENE : %d",
-        (int)m_Scene
-    );
+    DrawFormatString(20, 20,GetColor(255, 255, 0),"CURRENT SCENE : %d",(int)m_Scene);
     switch (m_Scene)
     {
     case TITLE:

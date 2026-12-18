@@ -1,4 +1,3 @@
-
 #include "Rasubosu.h"
 
 Rasubosu::Rasubosu()
@@ -12,7 +11,7 @@ Rasubosu::Rasubosu()
     m_IsEntering = false;
     m_EnterSpeed = 250.0f;
 
-    m_MaxHP = 300;
+    m_MaxHP = 150;
     m_HP = m_MaxHP;
 
     m_CollisionRadius = 50.0f;
@@ -30,16 +29,10 @@ void Rasubosu::Init()
         return;
     }
 
-    printfDx("Rasubosu.x LOAD SUCCESS\n");
-
     m_TargetPosition = VGet(300.0f, 80.0f, 0.0f);
     m_Position = m_TargetPosition;
 
-    m_Rotation = VGet(
-        0.0f,
-        -53.5f - DX_PI_F / 2.0f,
-        0.0f
-    );
+    m_Rotation = VGet(0.0f,-53.5f - DX_PI_F / 2.0f,0.0f);
 
     m_Scale = VGet(20.0f, 20.0f, 20.0f);
 
@@ -52,6 +45,7 @@ void Rasubosu::Init()
 
 void Rasubosu::Update()
 {
+
 }
 
 void Rasubosu::Draw()

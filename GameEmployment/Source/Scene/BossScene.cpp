@@ -20,6 +20,10 @@ BossScene::BossScene()
 
 void BossScene::Init()
 {
+    // BGM・SE初期化
+    m_Sound.Init();
+    m_SE.Init();
+
     // カメラ
     m_Camera.Init();
 
@@ -37,8 +41,6 @@ void BossScene::Init()
 
     // ラスボス専用譜面
     m_NoteManager.Init("Data/Score/test_rasubosu.txt");
-
-    printfDx("BOSS NOTE INIT COMPLETE\n");
 
     // ノーツヒットエフェクト
     m_LastJudge = NONE;
@@ -74,6 +76,8 @@ void BossScene::Update()
 
             m_StartTime = GetNowCount();
             m_CurrentTime = 0.0f;
+
+            m_Sound.PlayBGM();
         }
 
         return;
@@ -83,12 +87,22 @@ void BossScene::Update()
     m_Rasubosu.Update();
 
     // 経過時間
-    m_CurrentTime =
-        (GetNowCount() - m_StartTime) / 1000.0f;
+    m_CurrentTime = (GetNowCount() - m_StartTime) / 1000.0f;
 
     // DON・KA入力
     bool don = m_Input.IsDonTrigger();
     bool ka = m_Input.IsKaTrigger();
+
+    // 入力SE
+    if (don)
+    {
+        m_SE.PlayDon();
+    }
+
+    if (ka)
+    {
+        m_SE.PlayKa();
+    }
 
     if (don || ka)
     {
@@ -135,11 +149,7 @@ void BossScene::Update()
 
             if (canHit)
             {
-                JudgeType judge =
-                    m_Judge.Judge(
-                        note->GetHitTime(),
-                        m_CurrentTime
-                    );
+                JudgeType judge =m_Judge.Judge(note->GetHitTime(),m_CurrentTime);
 
                 switch (judge)
                 {
@@ -151,10 +161,7 @@ void BossScene::Update()
                     m_LastJudge = judge;
 
                     // 判定位置にエフェクト
-                    VECTOR effectPos =
-                        ConvScreenPosToWorldPos(
-                            VGet(200.0f, 650.0f, 0.5f)
-                        );
+                    VECTOR effectPos =ConvScreenPosToWorldPos(VGet(200.0f, 650.0f, 0.5f));
 
                     m_NoteHitEffect.Create(effectPos);
 
@@ -247,8 +254,7 @@ void BossScene::Update()
         }
         else
         {
-            // 黒ノーツを叩かなかった場合は弾を発射しない
-            // 何もしない
+            
         }
 
         // 黒ノーツ以外をMISSした場合にボスが攻撃
@@ -268,8 +274,8 @@ void BossScene::Update()
     // プレイヤーの弾とボスの当たり判定
     m_BulletManager.CheckRasubosuCollision(m_Rasubosu);
 
-    // ボスの弾とプレイヤーの当たり判定
-    m_BulletManager.CheckPlayerCollision(m_Player);
+    // ボスの弾は20ダメージ
+    m_BulletManager.CheckPlayerCollision(m_Player, 20);
 
     // ノーツ更新
     m_NoteManager.Update(m_CurrentTime);
@@ -281,11 +287,7 @@ void BossScene::Update()
 void BossScene::Draw()
 {
 
-    DrawString(
-        20, 20,
-        "BOSSSCENE DRAW TEST",
-        GetColor(255, 0, 0)
-    );
+    DrawString(20, 20,"BOSSSCENE DRAW TEST",GetColor(255, 0, 0));
 
     // 宇宙背景
     m_Utyuu.Draw();
@@ -302,46 +304,26 @@ void BossScene::Draw()
     // 半透明のレーン
     SetDrawBlendMode(DX_BLENDMODE_ALPHA, 150);
 
-    DrawBox(
-        0, 610, 1600, 690,
-        GetColor(60, 60, 60),
-        TRUE
-    );
+    DrawBox(0, 610, 1600, 690,GetColor(60, 60, 60),TRUE);
 
     // 描画モードを元に戻す
     SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 
     if (m_Input.IsDon())
     {
-        DrawCircle(
-            200, 650, 40,
-            GetColor(255, 80, 80),
-            TRUE
-        );
+        DrawCircle(200, 650, 40,GetColor(255, 80, 80),TRUE);
     }
 
     if (m_Input.IsKa())
     {
-        DrawCircle(
-            200, 650, 40,
-            GetColor(80, 160, 255),
-            TRUE
-        );
+        DrawCircle(200, 650, 40,GetColor(80, 160, 255),TRUE);
     }
 
     // 判定ライン
-    DrawBox(
-        198, 610, 202, 690,
-        GetColor(255, 255, 255),
-        TRUE
-    );
+    DrawBox(198, 610, 202, 690,GetColor(255, 255, 255),TRUE);
 
     // 判定枠（外側）
-    DrawCircle(
-        200, 650, 45,
-        GetColor(255, 255, 255),
-        FALSE
-    );
+    DrawCircle(200, 650, 45,GetColor(255, 255, 255),FALSE);
 
     // ノーツ
     if (!m_IsWaitingStart)
@@ -361,50 +343,22 @@ void BossScene::Draw()
     }
 
     // 判定枠（内側）
-    DrawCircle(
-        200, 650, 40,
-        judgeColor,
-        FALSE
-    );
+    DrawCircle(200, 650, 40,judgeColor,FALSE);
 
     // ノーツ
     if (!m_IsWaitingStart)
     {
         m_NoteManager.Draw();
 
-        // デバッグ表示
-        DrawFormatString(
-            20, 160,
-            GetColor(255, 255, 0),
-            "TIME : %.2f",
-            m_CurrentTime
-        );
-
         Note* debugNote = m_NoteManager.GetFirstNote();
 
         if (debugNote != nullptr)
         {
-            DrawFormatString(
-                20, 190,
-                GetColor(255, 255, 0),
-                "NOTE X : %.1f",
-                debugNote->GetX()
-            );
-
-            DrawFormatString(
-                20, 220,
-                GetColor(255, 255, 0),
-                "NOTE HIT TIME : %.2f",
-                debugNote->GetHitTime()
-            );
+            
         }
         else
         {
-            DrawString(
-                20, 190,
-                "NO NOTES",
-                GetColor(255, 0, 0)
-            );
+            DrawString(20, 190,"NO NOTES",GetColor(255, 0, 0));
         }
     }
 
@@ -412,62 +366,47 @@ void BossScene::Draw()
     switch (m_LastJudge)
     {
     case PERFECT:
-        DrawString(185, 550, "PERFECT",
-            GetColor(255, 255, 0));
+        DrawString(185, 550, "PERFECT",GetColor(255, 255, 0));
         break;
 
     case GREAT:
-        DrawString(185, 550, "GREAT",
-            GetColor(0, 255, 0));
+        DrawString(185, 550, "GREAT",GetColor(0, 255, 0));
         break;
 
     case GOOD:
-        DrawString(185, 550, "GOOD",
-            GetColor(0, 255, 255));
+        DrawString(185, 550, "GOOD",GetColor(0, 255, 255));
         break;
 
     case MISS:
-        DrawString(185, 550, "MISS",
-            GetColor(255, 0, 0));
+        DrawString(185, 550, "MISS",GetColor(255, 0, 0));
         break;
     }
 
+    // プレイヤーHPゲージ
+    DrawBox(20, 20, 320, 50,GetColor(80, 80, 80), TRUE);
+
+    int playerHP = m_Player.GetHP();
+    int playerMaxHP = 100;
+
     // HPゲージ
-    DrawBox(20, 20, 320, 50,
-        GetColor(80, 80, 80), TRUE);
+    DrawBox(20, 20,20 + playerHP * 3, 50,GetColor(0, 255, 0), TRUE);
 
-    DrawBox(
-        20, 20,
-        20 + m_Player.GetHP() * 3, 50,
-        GetColor(0, 255, 0), TRUE
-    );
+    // 枠
+    DrawBox(20, 20, 320, 50,GetColor(255, 255, 255), FALSE);
 
-    DrawBox(20, 20, 320, 50,
-        GetColor(255, 255, 255), FALSE);
+    DrawFormatString(330, 25, GetColor(255, 255, 255), "%d / 100", m_Player.GetHP());
 
     // スコア
-    DrawFormatString(
-        1300, 50, GetColor(255, 255, 255),
-        "SCORE : %d", m_Score
-    );
+    DrawFormatString(1300, 50, GetColor(255, 255, 255),"SCORE : %d", m_Score);
 
     // コンボ
-    DrawFormatString(
-        1300, 90, GetColor(255, 255, 0),
-        "COMBO : %d", m_Combo
-    );
+    DrawFormatString(1300, 90, GetColor(255, 255, 0),"COMBO : %d", m_Combo);
 
     // 最大コンボ
-    DrawFormatString(
-        1300, 130, GetColor(0, 255, 255),
-        "MAX COMBO : %d", m_MaxCombo
-    );
+    DrawFormatString(1300, 130, GetColor(0, 255, 255),"MAX COMBO : %d", m_MaxCombo);
 
     // ボスHPゲージ背景
-    DrawBox(
-        1280, 20, 1580, 50,
-        GetColor(80, 80, 80), TRUE
-    );
+    DrawBox(1280, 20, 1580, 50,GetColor(80, 80, 80), TRUE);
 
     // ボスHP
     int bossHP = m_Rasubosu.GetHP();
@@ -480,31 +419,15 @@ void BossScene::Draw()
     int bossGaugeWidth = (int)(300 * bossHPRate);
 
     // ボスHPゲージ
-    DrawBox(
-        1280, 20,
-        1280 + bossGaugeWidth, 50,
-        GetColor(255, 0, 0), TRUE
-    );
+    DrawBox(1280, 20,1280 + bossGaugeWidth, 50,GetColor(255, 0, 0), TRUE);
 
     // 枠
-    DrawBox(
-        1280, 20, 1580, 50,
-        GetColor(255, 255, 255), FALSE
-    );
+    DrawBox(1280, 20, 1580, 50,GetColor(255, 255, 255), FALSE);
 
     // ボス名とHP
-    DrawString(
-        1280, 55,
-        "BOSS",
-        GetColor(255, 255, 255)
-    );
+    DrawString(1280, 55,"BOSS",GetColor(255, 255, 255));
 
-    DrawFormatString(
-        1450, 55,
-        GetColor(255, 255, 255),
-        "%d / %d",
-        bossHP, bossMaxHP
-    );
+    DrawFormatString(1450, 55,GetColor(255, 255, 255),"%d / %d",bossHP, bossMaxHP);
 
     // 開始待機
     if (m_IsWaitingStart)
@@ -514,10 +437,7 @@ void BossScene::Draw()
 
         if (count > 0)
         {
-            DrawFormatString(
-                780, 400, GetColor(255, 255, 0),
-                "%d", count
-            );
+            DrawFormatString(780, 400, GetColor(255, 255, 0),"%d", count);
         }
     }
 
@@ -527,9 +447,28 @@ void BossScene::Draw()
 
 void BossScene::End()
 {
+    // BGM停止
+    m_Sound.StopBGM();
+
+    // サウンド解放
+    m_Sound.End();
+    m_SE.End();
+
     m_BulletManager.End();
 
     m_Player.End();
     m_Rasubosu.Release();
     m_Utyuu.End();
+}
+
+// ボスのHPが0ならゲームクリア
+bool BossScene::IsGameClear() const
+{
+    return m_Rasubosu.GetHP() <= 0;
+}
+
+// プレイヤーのHPが0ならゲームオーバー
+bool BossScene::IsGameOver() const
+{
+    return m_Player.GetHP() <= 0;
 }

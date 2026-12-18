@@ -32,11 +32,8 @@ void BulletManager::Update()
     }
 
     // 終了したエフェクトを削除
-    m_HitEffects.erase(
-        std::remove_if(
-            m_HitEffects.begin(),
-            m_HitEffects.end(),
-            [](const HitEffect& effect)
+    m_HitEffects.erase(std::remove_if(m_HitEffects.begin(),m_HitEffects.end(),
+        [](const HitEffect& effect)
             {
                 return effect.IsDead();
             }
@@ -138,7 +135,7 @@ void BulletManager::ShootEnemyBullet(VECTOR position, int lane)
     m_Bullets.push_back(bullet);
 }
 
-void BulletManager::CheckPlayerCollision(Player& player)
+void BulletManager::CheckPlayerCollision(Player& player, int damage)
 {
     if (player.IsDead())
     {
@@ -176,8 +173,8 @@ void BulletManager::CheckPlayerCollision(Player& player)
 
         if (distance <= playerRadius + bulletRadius)
         {
-            // プレイヤーに10ダメージ
-            player.Damage(10);
+            // 指定されたダメージをプレイヤーに与える
+            player.Damage(damage);
 
             // 命中位置に火花エフェクトを生成
             HitEffect effect;

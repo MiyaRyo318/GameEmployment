@@ -25,11 +25,7 @@ void NoteManager::Init(const char* scorePath)
 
     const auto& score = m_ScoreLoader.GetScore();
 
-    printfDx(
-        "SCORE LOAD SUCCESS: %s / NoteCount: %d\n",
-        scorePath,
-        (int)score.size()
-    );
+    
 
     for (const auto& note : score)
     {

@@ -78,7 +78,7 @@ void GameScene::Init(int difficulty)
     else if (m_Difficulty == 2)
     {
         // HARD：火山
-        m_Skybox.Init("Data/Skybox/Kazan.x");
+        m_Skybox.Init("Data/Skybox/Kazan.x",20.0f);
     }
 
     // プレイヤー
@@ -106,8 +106,8 @@ void GameScene::Init(int difficulty)
 
     m_BulletManager.Init();
 
-    //m_Sound.Init();
-    //m_SE.Init();
+    m_Sound.Init();
+    m_SE.Init();
 
     // BGMはまだ再生しない
     m_BGMStarted = false;
@@ -163,16 +163,38 @@ void GameScene::Update()
     // 分岐選択中
     if (m_IsBranchSelecting)
     {
-        // 左キー：Aルート
-        if (m_Input.IsLeftTrigger())
+        // 難易度によって選択肢の数を変更
+        int branchCount = 2;
+
+        if (m_Difficulty == 0)
         {
-            m_SelectedBranch = 0;
+            branchCount = 4;
+        }
+        else if (m_Difficulty == 1)
+        {
+            branchCount = 3;
         }
 
-        // 右キー：Bルート
-        if (m_Input.IsRightTrigger())
+        // 左キー：前の選択肢
+        if (m_Input.IsLeftTrigger())
         {
-            m_SelectedBranch = 1;
+            m_SelectedBranch--;
+
+            if (m_SelectedBranch < 0)
+            {
+                m_SelectedBranch = branchCount - 1;
+            }
+        }
+
+        // 右キー：次の選択肢
+        else if (m_Input.IsRightTrigger())
+        {
+            m_SelectedBranch++;
+
+            if (m_SelectedBranch >= branchCount)
+            {
+                m_SelectedBranch = 0;
+            }
         }
 
         // SPACE：決定
@@ -357,9 +379,7 @@ void GameScene::Update()
                     m_LastJudge = PERFECT;
 
                     // 判定位置のスクリーン座標を3D座標に変換
-                    VECTOR effectPos = ConvScreenPosToWorldPos(
-                        VGet(200.0f, 650.0f, 0.5f)
-                    );
+                    VECTOR effectPos = ConvScreenPosToWorldPos(VGet(200.0f, 650.0f, 0.5f));
 
                     m_NoteHitEffect.Create(effectPos);
 
@@ -522,10 +542,8 @@ void GameScene::Update()
 
     m_Camera.Update();
 
-
     // ステージ更新
     m_Skybox.Update();
-
 
     // プレイヤーの手動操作は停止
     // m_Player.Update();
@@ -604,10 +622,8 @@ void GameScene::Update()
 
 void GameScene::Draw()
 {
-
     // ステージ描画
     m_Skybox.Draw();
-
 
     m_Player.Draw();
 
@@ -741,22 +757,60 @@ void GameScene::Draw()
     // 分岐選択画面
     if (m_IsBranchSelecting)
     {
-        DrawBox(400, 300, 1200, 600,GetColor(20, 20, 50), TRUE);
+        DrawBox(400, 300, 1200, 600,
+            GetColor(20, 20, 50), TRUE);
 
-        DrawString(700, 350, "BRANCH SELECT",GetColor(255, 255, 0));
+        DrawString(700, 350, "BRANCH SELECT",
+            GetColor(255, 255, 0));
 
-        // Aルート
-        int colorA = (m_SelectedBranch == 0)? GetColor(255, 255, 0): GetColor(180, 180, 180);
+        int selectColor = GetColor(255, 255, 0);
+        int normalColor = GetColor(180, 180, 180);
 
-        // Bルート
-        int colorB = (m_SelectedBranch == 1)? GetColor(255, 255, 0): GetColor(180, 180, 180);
+        if (m_Difficulty == 0)
+        {
+            // EASY：4択
 
-        DrawString(550, 450, "ゲームクリア", colorA);
-        DrawString(950, 450, "ボス戦", colorB);
+            DrawString(450, 450, "ゲームクリア",
+                m_SelectedBranch == 0 ? selectColor : normalColor);
 
-        DrawString(600, 540,"LEFT / RIGHT : SELECT",GetColor(255, 255, 255));
+            DrawString(630, 450, "普通",
+                m_SelectedBranch == 1 ? selectColor : normalColor);
 
-        DrawString(650, 570,"SPACE : DECIDE",GetColor(255, 255, 255));
+            DrawString(800, 450, "むずかしい",
+                m_SelectedBranch == 2 ? selectColor : normalColor);
+
+            DrawString(1030, 450, "ボス戦",
+                m_SelectedBranch == 3 ? selectColor : normalColor);
+        }
+        else if (m_Difficulty == 1)
+        {
+            // NORMAL：3択
+
+            DrawString(520, 450, "ゲームクリア",
+                m_SelectedBranch == 0 ? selectColor : normalColor);
+
+            DrawString(750, 450, "むずかしい",
+                m_SelectedBranch == 1 ? selectColor : normalColor);
+
+            DrawString(1000, 450, "ボス戦",
+                m_SelectedBranch == 2 ? selectColor : normalColor);
+        }
+        else
+        {
+            // HARD：2択
+
+            DrawString(600, 450, "ゲームクリア",
+                m_SelectedBranch == 0 ? selectColor : normalColor);
+
+            DrawString(950, 450, "ボス戦",
+                m_SelectedBranch == 1 ? selectColor : normalColor);
+        }
+
+        DrawString(600, 540, "LEFT / RIGHT : SELECT",
+            GetColor(255, 255, 255));
+
+        DrawString(650, 570, "SPACE : DECIDE",
+            GetColor(255, 255, 255));
     }
 
     // 再開カウントダウン
@@ -788,10 +842,8 @@ void GameScene::End()
 
     m_Enemy.End();
 
-
     // ステージ解放
     m_Skybox.End();
-
 }
 
 bool GameScene::IsGameClear() const

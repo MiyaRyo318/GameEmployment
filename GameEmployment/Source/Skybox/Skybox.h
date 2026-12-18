@@ -7,7 +7,7 @@ public:
 
     Skybox();
 
-    void Init(const char* filePath);
+    void Init(const char* filePath, float scale = 20.0f);
     void Update();
     void Draw();
     void End();

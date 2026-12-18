@@ -12,7 +12,7 @@ Skybox::Skybox()
     m_Scale = VGet(20.0f,20.0f,20.0f);
 }
 
-void Skybox::Init(const char* filePath)
+void Skybox::Init(const char* filePath, float scale)
 {
     m_Model = MV1LoadModel(filePath);
 
@@ -22,14 +22,10 @@ void Skybox::Init(const char* filePath)
         return;
     }
 
-    int texNum = MV1GetTextureNum(m_Model);
-
-    TCHAR message[256];
-    _stprintf_s(message, TEXT("TextureNum = %d"), texNum);
-    MessageBox(nullptr, message, TEXT("Texture Check"), MB_OK);
-
     MV1SetPosition(m_Model, m_Position);
     MV1SetRotationXYZ(m_Model, m_Rotation);
+
+    m_Scale = VGet(scale, scale, scale);
     MV1SetScale(m_Model, m_Scale);
 }
 

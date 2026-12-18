@@ -9,6 +9,8 @@
 #include "../HitEffect/NoteHitEffect.h"
 #include "../Rasubosu/Rasubosu.h"
 #include "../Bullet/BulletManager.h"
+#include "../Sound/Sound.h"
+#include "../Sound/SE.h"
 
 class BossScene
 {
@@ -20,6 +22,9 @@ public:
     void Update();
     void Draw();
     void End();
+
+    bool IsGameClear() const;
+    bool IsGameOver() const;
 
 private:
 
@@ -57,4 +62,8 @@ private:
     int m_MaxCombo;
 
     JudgeType m_LastJudge;
+
+    // ƒTƒEƒ“ƒh
+    Sound m_Sound;
+    SE m_SE;
 };

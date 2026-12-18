@@ -31,7 +31,7 @@ public:
     void CheckEnemyCollision(Enemy& enemy);
 
     // “G’e‚ÆƒvƒŒƒCƒ„[‚Ì“–‚½‚è”»’è
-    void CheckPlayerCollision(Player& player);
+    void CheckPlayerCollision(Player& player, int damage = 10);
 
     void CheckRasubosuCollision(Rasubosu& rasubosu);
 
